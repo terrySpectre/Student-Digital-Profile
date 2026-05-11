@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЦПС · ПМ-ПУ СПбГУ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ======================== TOPBAR ======================== -->
+<header class="topbar">
+  <div class="topbar-logo">
+    ЦПС · ПМ-ПУ
+    <span class="topbar-logo-sub">СПбГУ</span>
+  </div>
+
+  <!-- Навигация студента -->
+  <nav id="student-nav" class="topbar-nav">
+    <button data-mod="overview"      class="active" onclick="switchModule('overview')">Обзор</button>
+    <button data-mod="reviews"                      onclick="switchModule('reviews')">Отзывы</button>
+    <button data-mod="achievements"                 onclick="switchModule('achievements')">Достижения</button>
+    <button data-mod="activism"                     onclick="switchModule('activism')">Активизм</button>
+    <button data-mod="projects"                     onclick="switchModule('projects')">Проекты</button>
+    <button data-mod="employer"                     onclick="switchModule('employer')">Работодателям</button>
+    <button data-mod="progress"                     onclick="switchModule('progress')">Успеваемость</button>
+  </nav>
+
+  <!-- Навигация преподавателя -->
+  <nav id="teacher-nav" class="topbar-nav" style="display:none">
+    <button data-mod="teacher-overview"   class="active" onclick="switchModule('teacher-overview')">Обзор</button>
+    <button data-mod="teacher-gradebook"              onclick="switchModule('teacher-gradebook')">Журнал</button>
+    <button data-mod="teacher-groups"                 onclick="switchModule('teacher-groups')">Группы</button>
+    <button data-mod="teacher-students"               onclick="switchModule('teacher-students')">Студенты</button>
+    <button data-mod="teacher-reviews"                onclick="switchModule('teacher-reviews')">Отзывы</button>
+    <button data-mod="teacher-projects"               onclick="switchModule('teacher-projects')">Проекты</button>
+  </nav>
+
+  <div class="topbar-right">
+    <div class="role-toggle">
+      <button class="role-btn active" id="btn-role-student" onclick="switchRole('student')">
+        <i class="ti ti-user"></i> Студент
+      </button>
+      <button class="role-btn" id="btn-role-teacher" onclick="switchRole('teacher')">
+        <i class="ti ti-chalkboard"></i> Преподаватель
+      </button>
+    </div>
+    <div class="topbar-avatar" id="topbar-avatar" title="Краснов Алексей">АК</div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ======================== САЙДБАР СТУДЕНТА ======================== -->
+  <aside class="sidebar" id="student-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Профиль</div>
+      <button class="sidebar-item active" data-mod="overview" onclick="switchModule('overview')">
+        <i class="ti ti-home"></i> Главная
+      </button>
+      <button class="sidebar-item" data-mod="progress" onclick="switchModule('progress')">
+        <i class="ti ti-chart-line"></i> Успеваемость
+      </button>
+      <button class="sidebar-item" data-mod="activism" onclick="switchModule('activism')">
+        <i class="ti ti-confetti"></i> Активизм
+      </button>
+      <button class="sidebar-item" data-mod="projects" onclick="switchModule('projects')">
+        <i class="ti ti-layers-intersect"></i> Проектные группы
+      </button>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Модули</div>
+      <button class="sidebar-item" data-mod="reviews" onclick="switchModule('reviews')">
+        <i class="ti ti-message-2"></i> Отзывы <span class="sidebar-badge">М1</span>
+      </button>
+      <button class="sidebar-item" data-mod="achievements" onclick="switchModule('achievements')">
+        <i class="ti ti-trophy"></i> Достижения <span class="sidebar-badge">М2</span>
+      </button>
+      <button class="sidebar-item" data-mod="employer" onclick="switchModule('employer')">
+        <i class="ti ti-briefcase"></i> Для работодателей <span class="sidebar-badge">М3</span>
+      </button>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Настройки</div>
+      <button class="sidebar-item" onclick="showToast('Раздел в разработке')">
+        <i class="ti ti-settings"></i> Настройки
+      </button>
+      <button class="sidebar-item" onclick="showToast('Раздел в разработке')">
+        <i class="ti ti-lock"></i> Приватность
+      </button>
+    </div>
+  </aside>
+
+  <!-- ======================== САЙДБАР ПРЕПОДАВАТЕЛЯ ======================== -->
+  <aside class="sidebar" id="teacher-sidebar" style="display:none">
+    <div class="sidebar-section">
+      <div class="sidebar-label">Рабочее пространство</div>
+      <button class="sidebar-item active" data-mod="teacher-overview" onclick="switchModule('teacher-overview')">
+        <i class="ti ti-home"></i> Главная
+      </button>
+      <button class="sidebar-item" data-mod="teacher-gradebook" onclick="switchModule('teacher-gradebook')">
+        <i class="ti ti-notebook"></i> Журнал успеваемости
+      </button>
+      <button class="sidebar-item" data-mod="teacher-groups" onclick="switchModule('teacher-groups')">
+        <i class="ti ti-users-group"></i> Мои группы
+      </button>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Студенты</div>
+      <button class="sidebar-item" data-mod="teacher-students" onclick="switchModule('teacher-students')">
+        <i class="ti ti-user-search"></i> Поиск студентов
+      </button>
+      <button class="sidebar-item" data-mod="teacher-projects" onclick="switchModule('teacher-projects')">
+        <i class="ti ti-layers-intersect"></i> Проектные группы
+      </button>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Обратная связь</div>
+      <button class="sidebar-item" data-mod="teacher-reviews" onclick="switchModule('teacher-reviews')">
+        <i class="ti ti-message-star"></i> Отзывы о курсах
+      </button>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Настройки</div>
+      <button class="sidebar-item" onclick="showToast('Раздел в разработке')">
+        <i class="ti ti-settings"></i> Настройки
+      </button>
+    </div>
+  </aside>
+
+  <!-- ======================== MAIN ======================== -->
+  <main class="main">
+
+    <!-- ===== ОБЗОР (студент) ===== -->
+    <section id="mod-overview" class="module-view active">
+      <div class="profile-header">
+        <div class="avatar-big">АК</div>
+        <div>
+          <div class="profile-name">Алексей Краснов</div>
+          <div class="profile-meta">
+            <span><i class="ti ti-users"></i> Группа 22.Б10-пми1</span>
+            <span><i class="ti ti-school"></i> 3 курс · Бакалавриат</span>
+            <span><i class="ti ti-math-function"></i> Прикладная математика и информатика</span>
+            <span><i class="ti ti-user-star" style="color:var(--purple)"></i>
+              <span style="color:var(--purple)">Куратор гр. 23.Б10-пми</span>
+            </span>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="pstat"><div class="pstat-val">4.6</div><div class="pstat-lbl">ср. балл</div></div>
+          <div class="pstat"><div class="pstat-val">12</div><div class="pstat-lbl">достижений</div></div>
+          <div class="pstat"><div class="pstat-val">47</div><div class="pstat-lbl">отзывов</div></div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="metric-card">
+          <div class="mc-label">Рейтинг в группе</div>
+          <div class="mc-value">2 / 23</div>
+          <div class="mc-sub">↑ с 4 места</div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-label">Зачётных единиц</div>
+          <div class="mc-value">156</div>
+          <div class="mc-sub">из 240 по программе</div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-label">Олимпиады и конкурсы</div>
+          <div class="mc-value">3</div>
+          <div class="mc-sub">призовых места</div>
+        </div>
+        <div class="metric-card">
+          <div class="mc-label">Куратор группы</div>
+          <div class="mc-value" style="font-size:14px;line-height:1.3">Захаров Роман</div>
+          <div class="mc-sub">21.Б10-пми · 4 курс</div>
+        </div>
+      </div>
+
+      <div class="section-title">Модули системы</div>
+      <div class="cards-grid">
+        <div class="metric-card clickable" onclick="switchModule('reviews')">
+          <div class="mc-icon"><i class="ti ti-message-2"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">М1 · Отзывы</div>
+          <div class="mc-desc">Оценки дисциплин и преподавателей</div>
+        </div>
+        <div class="metric-card clickable" onclick="switchModule('achievements')">
+          <div class="mc-icon"><i class="ti ti-trophy"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">М2 · Достижения</div>
+          <div class="mc-desc">Внеучебная и научная деятельность</div>
+        </div>
+        <div class="metric-card clickable" onclick="switchModule('employer')">
+          <div class="mc-icon"><i class="ti ti-briefcase"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">М3 · Работодателям</div>
+          <div class="mc-desc">Поиск и подбор студентов</div>
+        </div>
+        <div class="metric-card clickable" onclick="switchModule('activism')">
+          <div class="mc-icon"><i class="ti ti-confetti"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">Активизм</div>
+          <div class="mc-desc">Участие в жизни факультета</div>
+        </div>
+        <div class="metric-card clickable" onclick="switchModule('projects')">
+          <div class="mc-icon"><i class="ti ti-layers-intersect"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">Проектные группы</div>
+          <div class="mc-desc">Межгрупповые проектные команды</div>
+        </div>
+        <div class="metric-card clickable" onclick="switchModule('progress')">
+          <div class="mc-icon"><i class="ti ti-chart-line"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">Успеваемость</div>
+          <div class="mc-desc">Оценки и динамика по семестрам</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ОТЗЫВЫ (студент) ===== -->
+    <section id="mod-reviews" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Модуль 1 · Отзывы</div>
+        <div class="page-sub">Обратная связь об образовательных программах, дисциплинах и преподавателях ПМ-ПУ</div>
+      </div>
+      <div class="review-filters">
+        <button class="filter-btn active" onclick="filterReviews(this,'all')">Все</button>
+        <button class="filter-btn" onclick="filterReviews(this,'disc')">Дисциплины</button>
+        <button class="filter-btn" onclick="filterReviews(this,'teacher')">Преподаватели</button>
+        <button class="filter-btn" onclick="filterReviews(this,'prog')">Программа</button>
+      </div>
+      <div id="reviews-list">
+        <article class="review-card" data-type="disc">
+          <div class="review-header">
+            <div><div class="review-subject">Теория вероятностей и математическая статистика</div><div class="review-teacher">Соломатин Д.А. · 3 семестр</div></div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="review-text">Один из лучших курсов программы. Материал изложен строго, но доступно — хорошее сочетание теории и вычислительных примеров. Особенно полезен для тех, кто планирует заниматься Data Science или исследованиями.</div>
+          <div class="review-footer"><span class="tag pos">строго</span><span class="tag pos">практика</span><span class="tag">вероятность</span><span class="tag">статистика</span></div>
+        </article>
+        <article class="review-card" data-type="teacher">
+          <div class="review-header">
+            <div><div class="review-subject">Математический анализ</div><div class="review-teacher">Воронова Е.В. · 1 семестр</div></div>
+            <div class="stars">★★★☆☆</div>
+          </div>
+          <div class="review-text">Темп очень высокий — первокурсники с трудом успевают. Хотелось бы больше разборов у доски на практических занятиях. Консультации помогают, но хотелось бы их чаще. Лекции содержательные.</div>
+          <div class="review-footer"><span class="tag neg">высокий темп</span><span class="tag neg">мало практики</span><span class="tag">теория</span></div>
+        </article>
+        <article class="review-card" data-type="disc">
+          <div class="review-header">
+            <div><div class="review-subject">Алгоритмы и структуры данных</div><div class="review-teacher">Захаров А.П. · 4 семестр</div></div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="review-text">Курс с хорошим балансом теории и задач. Алгоритмические разборы на реальных примерах из олимпиадного программирования. Рекомендую готовиться к каждому занятию — без этого сложно.</div>
+          <div class="review-footer"><span class="tag pos">лучший курс</span><span class="tag pos">олимпиады</span><span class="tag">C++</span><span class="tag">Python</span></div>
+        </article>
+        <article class="review-card" data-type="prog">
+          <div class="review-header">
+            <div><div class="review-subject">Программа «Прикладная математика и информатика»</div><div class="review-teacher">Общая оценка направления</div></div>
+            <div class="stars">★★★★☆</div>
+          </div>
+          <div class="review-text">Сильный математический блок и хорошая подготовка по программированию. Не хватает современных курсов по ML-инженерии и DevOps. Преподавательский состав компетентный, кафедральные семинары — большой плюс.</div>
+          <div class="review-footer"><span class="tag pos">сильная математика</span><span class="tag pos">актуально</span><span class="tag neg">нет MLOps</span></div>
+        </article>
+        <article class="review-card" data-type="teacher">
+          <div class="review-header">
+            <div><div class="review-subject">Теория игр</div><div class="review-teacher">Круглов В.Н. · 5 семестр</div></div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="review-text">Превосходный курс. Преподаватель объясняет сложные концепции с юмором и на реальных примерах — от экономики до биологии. Задания нетривиальные, но каждое открывает новый взгляд на предмет.</div>
+          <div class="review-footer"><span class="tag pos">вдохновляет</span><span class="tag pos">практика</span><span class="tag">Нэш</span><span class="tag">кооперация</span></div>
+        </article>
+      </div>
+
+      <div class="section-title">Оставить отзыв</div>
+      <div class="form-card">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="review-type">Тип объекта</label>
+            <select class="form-sel" id="review-type">
+              <option>Дисциплина</option>
+              <option>Преподаватель</option>
+              <option>Программа / направление</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="review-name">Название</label>
+            <input class="form-inp" id="review-name" placeholder="Напр.: Теория игр, Круглов В.Н." />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="review-sem">Семестр</label>
+            <select class="form-sel" id="review-sem">
+              <option>1 семестр</option><option>2 семестр</option><option>3 семестр</option>
+              <option>4 семестр</option><option>5 семестр</option><option>6 семестр</option>
+              <option>7 семестр</option><option>8 семестр</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="review-anon">Анонимность</label>
+            <select class="form-sel" id="review-anon">
+              <option>Публичный отзыв</option>
+              <option>Анонимный отзыв</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">Оценка</label>
+          <div class="star-row" id="star-row">
+            <button class="star-btn" data-v="1" onclick="setStar(1)">★</button>
+            <button class="star-btn" data-v="2" onclick="setStar(2)">★</button>
+            <button class="star-btn" data-v="3" onclick="setStar(3)">★</button>
+            <button class="star-btn" data-v="4" onclick="setStar(4)">★</button>
+            <button class="star-btn" data-v="5" onclick="setStar(5)">★</button>
+          </div>
+        </div>
+        <div class="form-row full" style="margin-bottom:14px">
+          <div class="form-group">
+            <label class="form-label" for="review-text">Комментарий</label>
+            <textarea class="form-ta" id="review-text" placeholder="Поделитесь впечатлениями о курсе или преподавателе..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-primary" onclick="submitReview()"><i class="ti ti-send"></i> Отправить отзыв</button>
+          <button class="btn-outline"  onclick="clearReviewForm()"><i class="ti ti-x"></i> Очистить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ДОСТИЖЕНИЯ (студент) ===== -->
+    <section id="mod-achievements" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Модуль 2 · Внеучебные достижения</div>
+        <div class="page-sub">Олимпиады, конкурсы, публикации, волонтёрство, стажировки</div>
+      </div>
+      <div class="cards-grid">
+        <div class="metric-card"><div class="mc-label">Всего достижений</div><div class="mc-value">12</div><div class="mc-sub">за 3 года</div></div>
+        <div class="metric-card"><div class="mc-label">Всероссийский уровень</div><div class="mc-value">2</div><div class="mc-sub">призёр</div></div>
+        <div class="metric-card"><div class="mc-label">Баллы рейтинга</div><div class="mc-value">340</div><div class="mc-sub">из 500 максимум</div></div>
+        <div class="metric-card"><div class="mc-label">Публикации РИНЦ</div><div class="mc-value">1</div><div class="mc-sub">в соавторстве</div></div>
+      </div>
+      <div class="section-title">Достижения</div>
+      <div class="ach-grid">
+        <article class="ach-card">
+          <div class="ach-icon blue"><i class="ti ti-trophy"></i></div>
+          <div><div class="ach-title">Олимпиада ПМ-ПУ по математике</div><div class="ach-desc">1 место, командный зачёт</div><div class="ach-date">Апрель 2024</div><span class="ach-level univ">Университет</span></div>
+        </article>
+        <article class="ach-card">
+          <div class="ach-icon red"><i class="ti ti-award"></i></div>
+          <div><div class="ach-title">Хакатон «Цифровой регион»</div><div class="ach-desc">2 место, кейс по умному городу</div><div class="ach-date">Ноябрь 2023</div><span class="ach-level vseross">Всероссийский</span></div>
+        </article>
+        <article class="ach-card">
+          <div class="ach-icon blue"><i class="ti ti-file-text"></i></div>
+          <div><div class="ach-title">Научная статья РИНЦ</div><div class="ach-desc">«Методы прогнозирования временных рядов в задачах управления»</div><div class="ach-date">Март 2024</div><span class="ach-level inter">Публикация</span></div>
+        </article>
+        <article class="ach-card">
+          <div class="ach-icon green"><i class="ti ti-heart"></i></div>
+          <div><div class="ach-title">Менторство — куратор группы</div><div class="ach-desc">85 часов, куратор академической группы 23.Б10-пми</div><div class="ach-date">2024–2025</div><span class="ach-level social">Социальное</span></div>
+        </article>
+        <article class="ach-card">
+          <div class="ach-icon gold"><i class="ti ti-users"></i></div>
+          <div><div class="ach-title">Студенческий совет ПМ-ПУ</div><div class="ach-desc">Председатель учебной комиссии</div><div class="ach-date">2023–2025</div><span class="ach-level univ">Факультет</span></div>
+        </article>
+        <article class="ach-card">
+          <div class="ach-icon red"><i class="ti ti-medal"></i></div>
+          <div><div class="ach-title">Кейс-чемпионат ВШЭ</div><div class="ach-desc">Финалист, трек «Аналитика данных»</div><div class="ach-date">Март 2024</div><span class="ach-level vseross">Всероссийский</span></div>
+        </article>
+        <article class="ach-card">
+          <div class="ach-icon purple"><i class="ti ti-building-bank"></i></div>
+          <div><div class="ach-title">Стажировка — Сбербанк</div><div class="ach-desc">Аналитик данных, летняя программа</div><div class="ach-date">Лето 2024</div><span class="ach-level intern">Стажировка</span></div>
+        </article>
+        <article class="ach-card">
+          <div class="ach-icon green"><i class="ti ti-certificate"></i></div>
+          <div><div class="ach-title">Сертификат Yandex Cloud</div><div class="ach-desc">Основы облачных технологий и ML-платформ</div><div class="ach-date">Октябрь 2024</div><span class="ach-level social">Сертификат</span></div>
+        </article>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="showToast('Форма добавления откроется в полной версии системы')"><i class="ti ti-plus"></i> Добавить достижение</button>
+        <button class="btn-outline"  onclick="showToast('Портфолио экспортируется в PDF')"><i class="ti ti-download"></i> Экспорт портфолио PDF</button>
+      </div>
+    </section>
+
+    <!-- ===== ДЛЯ РАБОТОДАТЕЛЕЙ (студент) ===== -->
+    <section id="mod-employer" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Модуль 3 · Для работодателей</div>
+        <div class="page-sub">Поиск студентов ПМ-ПУ по навыкам, направлению и академическим показателям</div>
+      </div>
+      <div class="cards-grid">
+        <div class="metric-card"><div class="mc-label">Студентов в базе</div><div class="mc-value">33</div><div class="mc-sub">активные анкеты</div></div>
+        <div class="metric-card"><div class="mc-label">Открыты к предложениям</div><div class="mc-value">19</div><div class="mc-sub">в данный момент</div></div>
+        <div class="metric-card"><div class="mc-label">Направлений</div><div class="mc-value">2</div><div class="mc-sub">ПМИ и ФИ</div></div>
+        <div class="metric-card"><div class="mc-label">Работодателей</div><div class="mc-value">43</div><div class="mc-sub">аккредитованных</div></div>
+      </div>
+      <div class="section-title">Фильтры поиска</div>
+      <div class="filter-grid">
+        <div class="form-group">
+          <label class="form-label" for="f-dir">Направление</label>
+          <select class="form-sel" id="f-dir">
+            <option>Все программы</option>
+            <option>Прикладная математика и информатика</option>
+            <option>Фундаментальная информатика</option>
+            <option>Магистратура</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-year">Курс</label>
+          <select class="form-sel" id="f-year">
+            <option>Любой курс</option>
+            <option>1 курс</option><option>2 курс</option><option>3 курс</option>
+            <option>4 курс</option><option>Маг. 1</option><option>Маг. 2</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-gpa">Мин. средний балл</label>
+          <select class="form-sel" id="f-gpa">
+            <option>Любой</option><option>4.0+</option><option>4.5+</option><option>5.0</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="f-status">Статус</label>
+          <select class="form-sel" id="f-status">
+            <option>Все</option>
+            <option>открыт к предложениям</option>
+            <option>ищет работу</option>
+            <option>ищет стажировку</option>
+            <option>ищет практику</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <input class="search-inp" id="skill-search" placeholder="Навыки: Python, ML, C++, Game Theory, Haskell..." />
+        <button class="btn-primary" onclick="doSearch()"><i class="ti ti-search"></i> Найти</button>
+      </div>
+      <div class="section-title">Результаты подбора</div>
+      <div id="employer-list"></div>
+    </section>
+
+    <!-- ===== УСПЕВАЕМОСТЬ (студент) ===== -->
+    <section id="mod-progress" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Успеваемость</div>
+        <div class="page-sub">Оценки по дисциплинам ПМ-ПУ и динамика по семестрам</div>
+      </div>
+      <div class="cards-grid" style="margin-bottom:20px">
+        <div class="metric-card"><div class="mc-label">Средний балл</div><div class="mc-value">4.6</div><div class="mc-sub">↑ рост с 4.1</div></div>
+        <div class="metric-card"><div class="mc-label">«Отлично» за сессию</div><div class="mc-value">8 / 10</div><div class="mc-sub">5 семестр</div></div>
+        <div class="metric-card"><div class="mc-label">Долги по сессиям</div><div class="mc-value">0</div><div class="mc-sub">все закрыты</div></div>
+      </div>
+      <div class="progress-grid">
+        <div class="prog-card">
+          <h4>Дисциплины 5 семестра</h4>
+          <div class="prog-item"><div class="prog-name"><span>Теория игр</span><span style="color:var(--accent)">5.0</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:100%"></div></div></div>
+          <div class="prog-item"><div class="prog-name"><span>Методы оптимизации</span><span style="color:var(--accent)">4.8</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:96%"></div></div></div>
+          <div class="prog-item"><div class="prog-name"><span>Алгоритмы и СД</span><span style="color:var(--accent)">5.0</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:100%"></div></div></div>
+          <div class="prog-item"><div class="prog-name"><span>Численные методы</span><span style="color:var(--accent)">4.2</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:84%"></div></div></div>
+          <div class="prog-item"><div class="prog-name"><span>Компьютерный практикум</span><span style="color:var(--accent)">4.9</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:98%"></div></div></div>
+          <div class="prog-item"><div class="prog-name"><span>Функциональный анализ</span><span style="color:var(--accent)">4.5</span></div><div class="prog-bar-bg"><div class="prog-bar-fill" style="width:90%"></div></div></div>
+        </div>
+        <div class="prog-card">
+          <h4>Динамика по семестрам</h4>
+          <table class="sem-table">
+            <thead><tr><td style="color:var(--text3);font-size:11px;padding-bottom:8px">Семестр</td><td></td><td style="color:var(--text3);font-size:11px;text-align:right;padding-bottom:8px">Ср. балл</td></tr></thead>
+            <tbody>
+              <tr><td>1 семестр</td><td></td><td>4.1</td></tr>
+              <tr><td>2 семестр</td><td></td><td>4.3</td></tr>
+              <tr><td>3 семестр</td><td></td><td>4.5</td></tr>
+              <tr><td>4 семестр</td><td></td><td>4.7</td></tr>
+              <tr><td>5 семестр</td><td></td><td>4.9</td></tr>
+              <tr><td>6 семестр (тек.)</td><td></td><td style="color:var(--text3)">в процессе</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== АКТИВИЗМ (студент) ===== -->
+    <section id="mod-activism" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Активизм</div>
+        <div class="page-sub">Участие в жизни факультета: студсовет, культмасс, менторство и другие организации</div>
+      </div>
+      <div class="cards-grid">
+        <div class="metric-card"><div class="mc-label">Активных организаций</div><div class="mc-value">4</div><div class="mc-sub">членство</div></div>
+        <div class="metric-card"><div class="mc-label">Мероприятий</div><div class="mc-value">18</div><div class="mc-sub">организовано и участие</div></div>
+        <div class="metric-card"><div class="mc-label">Часов активности</div><div class="mc-value">85</div><div class="mc-sub">волонтёрство + события</div></div>
+        <div class="metric-card"><div class="mc-label">Индекс активности</div><div class="mc-value">87</div><div class="mc-sub">из 100 · топ 12%</div></div>
+      </div>
+
+      <div class="section-title">Мои организации</div>
+      <div class="org-grid" id="activism-orgs"></div>
+
+      <div class="section-title">Хроника участия</div>
+      <div class="timeline" id="activism-timeline"></div>
+      <button class="tl-more-btn" id="tl-more-btn" onclick="toggleTimeline()">Показать все события</button>
+    </section>
+
+    <!-- ===== ПРОЕКТНЫЕ ГРУППЫ (студент) ===== -->
+    <section id="mod-projects" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Проектные группы</div>
+        <div class="page-sub">Межгрупповые команды до 6 студентов — добровольное объединение из любых курсов и групп ПМ-ПУ</div>
+      </div>
+      <div class="cards-grid">
+        <div class="metric-card"><div class="mc-label">Активных проектов</div><div class="mc-value">4</div><div class="mc-sub">на факультете</div></div>
+        <div class="metric-card"><div class="mc-label">Участник проектов</div><div class="mc-value">2</div><div class="mc-sub">активных</div></div>
+        <div class="metric-card"><div class="mc-label">Роли в командах</div><div class="mc-value" style="font-size:14px;line-height:1.3">Руководитель,<br>Программная реализация</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:24px 0 14px;padding-bottom:8px;border-bottom:0.5px solid var(--accent-border)">
+        <div class="section-title" style="margin:0;padding:0;border:none">Все проекты факультета</div>
+        <button class="btn-primary" onclick="showToast('Создание проекта доступно в полной версии системы')"><i class="ti ti-plus"></i> Создать проект</button>
+      </div>
+      <div class="proj-grid" id="projects-list"></div>
+    </section>
+
+    <!-- ===== ОБЗОР ПРЕПОДАВАТЕЛЯ ===== -->
+    <section id="mod-teacher-overview" class="module-view">
+      <div class="profile-header">
+        <div class="avatar-big teacher">ВК</div>
+        <div>
+          <div class="profile-name">Круглов Владимир Николаевич</div>
+          <div class="profile-meta">
+            <span><i class="ti ti-building"></i> Каф. математической теории игр и статистических решений</span>
+            <span><i class="ti ti-school"></i> Доцент · к.ф.-м.н.</span>
+            <span><i class="ti ti-math-function"></i> Факультет ПМ-ПУ · СПбГУ</span>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="pstat"><div class="pstat-val">3</div><div class="pstat-lbl">курса</div></div>
+          <div class="pstat"><div class="pstat-val">42</div><div class="pstat-lbl">студентов</div></div>
+          <div class="pstat"><div class="pstat-val">4.4</div><div class="pstat-lbl">рейтинг</div></div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="metric-card clickable" onclick="switchModule('teacher-gradebook')">
+          <div class="mc-icon"><i class="ti ti-notebook"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">Журнал успеваемости</div>
+          <div class="mc-desc">Оценки по всем курсам</div>
+        </div>
+        <div class="metric-card clickable" onclick="switchModule('teacher-groups')">
+          <div class="mc-icon"><i class="ti ti-users-group"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">Мои группы</div>
+          <div class="mc-desc">22.Б10-пми1, 21.Б10-пми, 22.М01-пми</div>
+        </div>
+        <div class="metric-card clickable" onclick="switchModule('teacher-reviews')">
+          <div class="mc-icon"><i class="ti ti-message-star"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">Отзывы о курсах</div>
+          <div class="mc-desc">5 новых отзывов</div>
+        </div>
+        <div class="metric-card clickable" onclick="switchModule('teacher-projects')">
+          <div class="mc-icon"><i class="ti ti-layers-intersect"></i></div>
+          <div style="font-size:13px;font-weight:500;color:#ddd;margin-bottom:4px">Проектные группы</div>
+          <div class="mc-desc">2 проекта под руководством</div>
+        </div>
+      </div>
+
+      <div class="section-title">Курсы текущего семестра</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="group-row" style="cursor:default">
+          <div>
+            <div class="group-row-name">Теория игр</div>
+            <div class="group-row-meta">Группа 22.Б10-пми1 · 5 семестр · 8 студентов</div>
+          </div>
+          <button class="btn-outline" style="font-size:12px" onclick="switchModule('teacher-gradebook')"><i class="ti ti-notebook"></i> Журнал</button>
+        </div>
+        <div class="group-row" style="cursor:default">
+          <div>
+            <div class="group-row-name">Методы оптимизации</div>
+            <div class="group-row-meta">Группа 21.Б10-пми · 7 семестр · 3 студента</div>
+          </div>
+          <button class="btn-outline" style="font-size:12px" onclick="switchModule('teacher-gradebook')"><i class="ti ti-notebook"></i> Журнал</button>
+        </div>
+        <div class="group-row" style="cursor:default">
+          <div>
+            <div class="group-row-name">Исследование операций</div>
+            <div class="group-row-meta">Группа 22.М01-пми · 3 семестр · 3 студента</div>
+          </div>
+          <button class="btn-outline" style="font-size:12px" onclick="switchModule('teacher-gradebook')"><i class="ti ti-notebook"></i> Журнал</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ЖУРНАЛ УСПЕВАЕМОСТИ (преподаватель) ===== -->
+    <section id="mod-teacher-gradebook" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Журнал успеваемости</div>
+        <div class="page-sub">Оценки студентов по дисциплинам — д/з (0–10), контр. раб. (0–10), экзамен (0–20), итог (2–5)</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center">
+        <div class="form-group" style="flex:1;min-width:220px">
+          <label class="form-label" for="grade-course-sel">Курс и группа</label>
+          <select class="form-sel" id="grade-course-sel"></select>
+        </div>
+        <button class="btn-outline" style="margin-top:16px" onclick="showToast('Экспорт в Excel будет доступен в полной версии')"><i class="ti ti-download"></i> Экспорт</button>
+      </div>
+      <div id="grade-course-name" style="font-size:14px;color:#bbb;margin-bottom:14px"></div>
+      <div style="background:var(--bg3);border:0.5px solid var(--border);border-radius:var(--radius);overflow:hidden">
+        <table class="grade-table" style="width:100%">
+          <thead><tr>
+            <th>Студент</th>
+            <th>Д/з</th>
+            <th>Контр. раб.</th>
+            <th>Экзамен</th>
+            <th>Итог</th>
+          </tr></thead>
+          <tbody id="grade-tbody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:11px;color:var(--text4);margin-top:10px">* Нажмите на итоговую оценку для редактирования</p>
+    </section>
+
+    <!-- ===== МОИ ГРУППЫ (преподаватель) ===== -->
+    <section id="mod-teacher-groups" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Мои группы</div>
+        <div class="page-sub">Академические группы, в которых ведутся дисциплины. Куратор группы указан для каждой.</div>
+      </div>
+      <div id="teacher-groups-list"></div>
+    </section>
+
+    <!-- ===== ПОИСК СТУДЕНТОВ (преподаватель) ===== -->
+    <section id="mod-teacher-students" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Поиск студентов</div>
+        <div class="page-sub">Просмотр профилей студентов факультета</div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+        <input class="search-inp" id="teacher-search" placeholder="Имя студента или группа..." oninput="teacherSearch()" style="flex:1;min-width:200px" />
+        <div class="form-group" style="min-width:180px">
+          <label class="form-label" for="teacher-f-group">Группа</label>
+          <select class="form-sel" id="teacher-f-group" onchange="teacherSearch()">
+            <option>Все группы</option>
+            <option>22.Б10-пми1</option><option>22.Б10-пми2</option><option>22.Б11-фи</option>
+            <option>21.Б10-пми</option><option>23.Б10-пми</option><option>23.Б11-фи</option>
+            <option>24.Б10-пми1</option><option>24.Б10-пми2</option>
+            <option>22.М01-пми</option><option>23.М01-пми</option>
+          </select>
+        </div>
+      </div>
+      <div id="teacher-student-list"></div>
+    </section>
+
+    <!-- ===== ОТЗЫВЫ О КУРСАХ (преподаватель) ===== -->
+    <section id="mod-teacher-reviews" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Отзывы о моих курсах</div>
+        <div class="page-sub">Анонимная обратная связь студентов о дисциплинах</div>
+      </div>
+      <div class="cards-grid">
+        <div class="metric-card"><div class="mc-label">Средний рейтинг</div><div class="mc-value">4.4</div><div class="mc-sub">по всем курсам</div></div>
+        <div class="metric-card"><div class="mc-label">Всего отзывов</div><div class="mc-value">5</div><div class="mc-sub">за семестр</div></div>
+        <div class="metric-card"><div class="mc-label">Оценок «5»</div><div class="mc-value">3</div><div class="mc-sub">из 5 отзывов</div></div>
+      </div>
+      <div class="section-title">Отзывы студентов</div>
+      <div id="teacher-reviews-list"></div>
+    </section>
+
+    <!-- ===== ПРОЕКТЫ (преподаватель) ===== -->
+    <section id="mod-teacher-projects" class="module-view">
+      <div class="page-header">
+        <div class="page-title">Проектные группы</div>
+        <div class="page-sub">Проекты студентов факультета — включая проекты под вашим научным руководством</div>
+      </div>
+      <div class="cards-grid">
+        <div class="metric-card"><div class="mc-label">Под моим руководством</div><div class="mc-value">2</div><div class="mc-sub">активных проекта</div></div>
+        <div class="metric-card"><div class="mc-label">Всего на факультете</div><div class="mc-value">5</div><div class="mc-sub">проектных групп</div></div>
+      </div>
+      <div class="section-title">Все проекты факультета</div>
+      <div class="proj-grid" id="teacher-projects-list"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ======================== МОДАЛЬНОЕ ОКНО ПРОЕКТА ======================== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
+    <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:4px">
+      <div class="modal-title" id="modal-title"></div>
+      <span class="proj-status" id="modal-status"></span>
+    </div>
+    <div class="modal-area" id="modal-area"></div>
+    <div class="modal-desc" id="modal-desc"></div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:10px">Состав команды</div>
+    <table class="members-table">
+      <thead><tr><th>Студент</th><th>Группа</th><th>Роль</th></tr></thead>
+      <tbody id="modal-members"></tbody>
+    </table>
+    <div style="margin-top:18px;display:flex;gap:10px">
+      <button class="btn-primary" onclick="showToast('Запрос на вступление отправлен руководителю проекта')"><i class="ti ti-user-plus"></i> Запросить вступление</button>
+      <button class="btn-outline" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
